@@ -83,4 +83,7 @@ window.WEDDING = {
 
   // 배경음악 파일 경로. 예: "audio/bgm.mp3" (비워두면 음악 버튼이 숨겨집니다)
   bgm: "audio/Wedding.mp3",
+
+  // 처음에 봉투가 열리는 인트로 화면을 보여줄지 (false로 바꾸면 바로 본문이 나옵니다)
+  intro: true,
 };

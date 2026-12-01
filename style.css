@@ -184,3 +184,88 @@ a { color: inherit; text-decoration: none; }
   transition: opacity 0.25s, transform 0.25s;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 인트로 (봉투 열기) ---------- */
+body.intro-lock { overflow: hidden; }
+.intro {
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--paper);
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+  transition: opacity 0.9s ease;
+}
+.intro:focus { outline: none; }
+.intro.leave { opacity: 0; pointer-events: none; }
+.intro-inner { padding: 0 28px; animation: intro-in 1.4s ease both; }
+.intro-eyebrow { font: 400 11px/1 var(--sans); letter-spacing: 0.35em; color: var(--accent); }
+
+.env {
+  position: relative; width: 260px; height: 170px; margin: 120px auto 44px;
+  perspective: 900px;
+  filter: drop-shadow(0 14px 18px rgba(90, 60, 30, 0.16));
+  animation: env-float 3.6s ease-in-out infinite;
+}
+.intro.open .env { animation-play-state: paused; }
+.env-back { position: absolute; inset: 0; background: #d8c9b6; border-radius: 3px; }
+.env-letter {
+  position: absolute; left: 14px; right: 14px; top: 8px; height: 150px; z-index: 2;
+  background: #fff; border-radius: 2px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding-top: 26px; gap: 4px;
+  transition: transform 0.85s cubic-bezier(0.3, 0.7, 0.2, 1) 0.85s;
+}
+.env-letter span { font-size: 17px; letter-spacing: 0.08em; line-height: 1.4; }
+.env-letter i { font-style: normal; font-size: 11px; color: var(--sun); margin: 0 2px; }
+.env-letter small { font: 400 11px/1.4 var(--sans); color: var(--muted); letter-spacing: 0.12em; }
+.env-front { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; border-radius: 3px; }
+.env-side { fill: #ece2d5; }
+.env-bottom { fill: #f3ebe0; }
+.env-flap {
+  position: absolute; left: 0; right: 0; top: 0; height: 104px; z-index: 4;
+  transform-origin: 50% 0; transform: rotateX(0deg);
+  filter: drop-shadow(0 3px 3px rgba(90, 60, 30, 0.14));
+  transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1) 0.25s, z-index 0s linear 0.6s;
+}
+.env-flap::before {
+  content: ""; position: absolute; inset: 0;
+  background: #e4d8c8; clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.env-seal {
+  position: absolute; left: 50%; top: 104px; z-index: 5;
+  width: 46px; height: 46px; margin: -25px 0 0 -23px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-size: 15px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(90, 60, 30, 0.3), inset 0 0 0 3px rgba(255, 255, 255, 0.22);
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  animation: seal-pulse 2.2s ease-in-out infinite;
+}
+.intro.open .env-seal { transform: scale(0.3); opacity: 0; animation: none; }
+.intro.open .env-flap { transform: rotateX(180deg); z-index: 1; }
+.intro.open .env-letter { transform: translateY(-104px); }
+
+.intro-names {
+  font-size: 26px; letter-spacing: 0.08em;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+}
+.intro-names span { font-size: 12px; color: var(--muted); letter-spacing: 0.1em; }
+.intro-date { margin-top: 8px; font-size: 14px; color: var(--muted); letter-spacing: 0.04em; }
+.intro-hint {
+  margin-top: 44px; font: 400 12px/1 var(--sans); letter-spacing: 0.18em; color: var(--accent);
+  animation: hint-blink 2.2s ease-in-out infinite;
+  transition: opacity 0.3s;
+}
+.intro.open .intro-hint { opacity: 0; animation: none; }
+
+@keyframes intro-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes env-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes seal-pulse {
+  0%, 100% { box-shadow: 0 2px 6px rgba(90, 60, 30, 0.3), inset 0 0 0 3px rgba(255, 255, 255, 0.22), 0 0 0 0 rgba(168, 128, 95, 0.35); }
+  50% { box-shadow: 0 2px 6px rgba(90, 60, 30, 0.3), inset 0 0 0 3px rgba(255, 255, 255, 0.22), 0 0 0 12px rgba(168, 128, 95, 0); }
+}
+@keyframes hint-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@media (max-height: 620px) { .env { margin-top: 96px; margin-bottom: 28px; } .intro-hint { margin-top: 28px; } }
+@media (prefers-reduced-motion: reduce) {
+  .intro-inner, .env, .env-seal, .intro-hint { animation: none; }
+  .intro { transition-duration: 0.4s; }
+}

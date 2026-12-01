@@ -16,6 +16,54 @@
 
   const g = W.groom, b = W.bride;
 
+  // ---------- 인트로 (봉투 열기) ----------
+  // 봉투를 누르는 순간이 첫 터치가 되어 배경음악이 함께 시작됩니다.
+  if (W.intro) {
+    const intro = document.createElement("div");
+    intro.id = "intro";
+    intro.className = "intro";
+    intro.tabIndex = 0;
+    intro.setAttribute("role", "button");
+    intro.setAttribute("aria-label", "청첩장 열기");
+    intro.innerHTML = `
+      <div class="intro-inner">
+        <p class="intro-eyebrow">WEDDING INVITATION</p>
+        <div class="env">
+          <div class="env-back"></div>
+          <div class="env-letter"><span>${esc(g.shortName)} <i>♥</i> ${esc(b.shortName)}</span><small>${dot}</small></div>
+          <svg class="env-front" viewBox="0 0 260 170" preserveAspectRatio="none" aria-hidden="true">
+            <polygon class="env-side" points="0,0 132,96 0,170"/>
+            <polygon class="env-side" points="260,0 128,96 260,170"/>
+            <polygon class="env-bottom" points="0,170 130,84 260,170"/>
+          </svg>
+          <div class="env-flap"></div>
+          <div class="env-seal">♥</div>
+        </div>
+        <p class="intro-names">${esc(g.shortName)}<span>그리고</span>${esc(b.shortName)}</p>
+        <p class="intro-date">${dot} ${DAYS[wedding.getDay()]}요일 ${timeText}</p>
+        <p class="intro-hint">터치하여 청첩장 열기</p>
+      </div>`;
+    document.body.appendChild(intro);
+    document.body.classList.add("intro-lock");
+    let opened = false;
+    const open = () => {
+      if (opened) return;
+      opened = true;
+      if (W.playBgm) W.playBgm();
+      intro.classList.add("open");
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setTimeout(() => {
+        intro.classList.add("leave");
+        document.body.classList.remove("intro-lock");
+      }, reduce ? 0 : 1800);
+      setTimeout(() => intro.remove(), reduce ? 500 : 2800);
+    };
+    intro.addEventListener("click", open);
+    intro.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+    });
+  }
+
   // ---------- 표지 ----------
   $("#cover").innerHTML = `
     <p class="cover-eyebrow">WEDDING INVITATION</p>
@@ -208,6 +256,7 @@
     const audio = new Audio(W.bgm);
     audio.loop = true;
     audio.preload = "auto";
+    W.playBgm = () => audio.play().catch(() => {});
     const btn = document.createElement("button");
     btn.id = "bgm";
     btn.className = "bgm-btn";
