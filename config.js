@@ -80,4 +80,7 @@ window.WEDDING = {
 
   // 참석 여부 받을 구글 폼 링크 (비워두면 섹션이 숨겨집니다)
   rsvpUrl: "",
+
+  // 배경음악 파일 경로. 예: "audio/bgm.mp3" (비워두면 음악 버튼이 숨겨집니다)
+  bgm: "audio/Wedding.mp3",
 };

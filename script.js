@@ -202,6 +202,33 @@
     if (e.target.closest("[data-copy-url]")) copy(location.href, "링크가 복사되었습니다");
   });
 
+  // ---------- 배경음악 ----------
+  // 브라우저는 소리 나는 자동재생을 막기 때문에, 화면을 처음 터치하는 순간 재생을 시작합니다.
+  if (W.bgm) {
+    const audio = new Audio(W.bgm);
+    audio.loop = true;
+    audio.preload = "none";
+    const btn = document.createElement("button");
+    btn.id = "bgm";
+    btn.className = "bgm-btn";
+    btn.textContent = "♪";
+    document.body.appendChild(btn);
+    const sync = () => {
+      const on = !audio.paused;
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", String(on));
+      btn.setAttribute("aria-label", on ? "배경음악 끄기" : "배경음악 켜기");
+    };
+    audio.addEventListener("play", sync);
+    audio.addEventListener("pause", sync);
+    audio.addEventListener("error", () => btn.remove());
+    sync();
+    btn.addEventListener("click", () => { audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
+    document.addEventListener("pointerdown", (e) => {
+      if (!e.target.closest("#bgm")) audio.play().catch(() => {});
+    }, { once: true });
+  }
+
   // ---------- 스크롤 등장 효과 ----------
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });

@@ -155,6 +155,26 @@ a { color: inherit; text-decoration: none; }
 .footer .link-btn { display: inline-block; margin: 18px 0 0; }
 .thanks { margin-top: 40px; font-size: 13px; color: var(--muted); letter-spacing: 0.2em; }
 
+/* ---------- 배경음악 버튼 ---------- */
+.bgm-btn {
+  position: fixed; top: 14px; z-index: 40;
+  right: max(14px, calc(50% - 220px + 14px));
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85); border: 1px solid var(--line);
+  color: var(--muted); font-size: 18px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(6px);
+}
+/* 꺼져 있을 때: 음표에 사선 */
+.bgm-btn::after {
+  content: ""; position: absolute; width: 22px; height: 1px;
+  background: var(--muted); transform: rotate(-45deg);
+}
+.bgm-btn.on { color: var(--accent); animation: bgm-spin 6s linear infinite; }
+.bgm-btn.on::after { display: none; }
+@keyframes bgm-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .bgm-btn.on { animation: none; } }
+
 /* ---------- 토스트 ---------- */
 .toast {
   position: fixed; left: 50%; bottom: 40px; z-index: 60;
