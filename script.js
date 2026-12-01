@@ -207,7 +207,7 @@
   if (W.bgm) {
     const audio = new Audio(W.bgm);
     audio.loop = true;
-    audio.preload = "none";
+    audio.preload = "auto";
     const btn = document.createElement("button");
     btn.id = "bgm";
     btn.className = "bgm-btn";
@@ -224,9 +224,19 @@
     audio.addEventListener("error", () => btn.remove());
     sync();
     btn.addEventListener("click", () => { audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
-    document.addEventListener("pointerdown", (e) => {
-      if (!e.target.closest("#bgm")) audio.play().catch(() => {});
-    }, { once: true });
+    // 1) 들어오자마자 재생을 시도합니다 (허용하는 브라우저에서는 바로 소리가 납니다).
+    // 2) 막힌 경우, 재생에 성공할 때까지 첫 터치/클릭/키 입력마다 다시 시도합니다.
+    //    (터치 화면에서는 pointerdown이 아니라 손을 뗄 때(touchend/pointerup/click)만 재생이 허용됩니다.)
+    const UNLOCK = ["touchend", "pointerup", "click", "keydown"];
+    const stopUnlock = () => UNLOCK.forEach((ev) => document.removeEventListener(ev, unlock, true));
+    function unlock(e) {
+      // 음악 버튼을 직접 누른 경우에는 버튼 동작에 맡깁니다.
+      if (e.target.closest && e.target.closest("#bgm")) return stopUnlock();
+      audio.play().then(stopUnlock).catch(() => {});
+    }
+    audio.play().catch(() => {
+      UNLOCK.forEach((ev) => document.addEventListener(ev, unlock, true));
+    });
   }
 
   // ---------- 스크롤 등장 효과 ----------
