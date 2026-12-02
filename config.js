@@ -36,15 +36,14 @@ window.WEDDING = {
   greeting: {
     title: "소중한 분들을 초대합니다",
     body:
-`서로 다른 길을 걸어온 두 사람이
-이제 같은 길을 함께 걸어가려 합니다.
+`함께일 때 더 행복해지는 두 사람.
+때로는 웃음이 끊이지 않는 단짝으로,
 
-저희의 새로운 시작을
-가까이에서 축복해 주시면
-더없는 기쁨으로 간직하겠습니다.`,
+때로는 가장 든든한 서로의 편으로
+평생을 재미있게 살아보려 합니다.`,
   },
 
-  cover: "images/cover.svg",
+  cover: "images/main.jpg",
 
   gallery: [
     "images/gallery/01.svg",
@@ -66,10 +65,8 @@ window.WEDDING = {
 
   accounts: {
     groom: [
-      // TODO: 신랑측 계좌 받으면 채우기
-      { role: "신랑", name: "임동하", bank: "OO은행", number: "000-000000-00000" },
-      { role: "신랑 아버지", name: "임현제", bank: "OO은행", number: "000-000000-00000" },
-      { role: "신랑 어머니", name: "이숙이", bank: "OO은행", number: "000-000000-00000" },
+      { role: "신랑", name: "임동하", bank: "우리은행", number: "1002-463-418579" },
+      { role: "신랑 어머니", name: "이숙이", bank: "국민은행", number: "296-21-0102-943" },
     ],
     bride: [
       { role: "신부", name: "임상은", bank: "농협", number: "312-6654-9436-41" },

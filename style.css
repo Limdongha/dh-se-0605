@@ -9,6 +9,7 @@
   --sun: #c46a5a;
   --sat: #5f7a9c;
   --serif: "Gowun Batang", "Nanum Myeongjo", serif;
+  --label: "Noto Serif KR", "Gowun Batang", serif;   /* WEDDING INVITATION 라벨 */
   --sans: "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", sans-serif;
 }
 
@@ -36,23 +37,51 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ---------- 표지 ---------- */
-.cover { padding: 56px 28px 64px; text-align: center; }
-.cover-eyebrow { font: 400 11px/1 var(--sans); letter-spacing: 0.35em; color: var(--accent); }
+.cover { padding: 92px 28px 80px; text-align: center; }
+.cover-eyebrow {
+  display: inline-block; margin-bottom: 44px;
+  font: 400 13px/1 var(--label); letter-spacing: 0.32em; color: var(--accent);
+  padding: 0 0 0 0.32em;
+}
+/* 라벨 아래 얇은 밑줄 */
+.cover-eyebrow::after {
+  /* 글자 폭보다 양옆이 조금 짧은 선 (width로 길이 조절) */
+  content: ""; display: block; width: 78%; height: 1px;
+  margin: 10px auto 0; transform: translateX(-0.16em);
+  background: rgba(168, 128, 95, 0.45);
+}
 .cover-names {
   margin: 22px 0 30px;
   font-size: 30px; font-weight: 400; letter-spacing: 0.08em;
   display: flex; align-items: center; justify-content: center; gap: 14px;
 }
 .cover-names .amp { font-size: 13px; color: var(--muted); letter-spacing: 0.1em; }
-.cover-photo { border-radius: 200px 200px 6px 6px; overflow: hidden; aspect-ratio: 3 / 4; }
+/* 가운데 아치 사진 + 양옆에 걸쳐 보이는 사진 (좌우로 넘김) */
+.cover-slider {
+  display: flex; gap: 12px;
+  margin: 0 -28px; padding: 0 18%;            /* 좌우 18%씩 비워 옆 사진이 걸쳐 보이게 */
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.cover-slider::-webkit-scrollbar { display: none; }
+.cover-photo {
+  position: relative; flex: 0 0 100%; scroll-snap-align: center;
+  border-radius: 200px 200px 4px 4px; overflow: hidden; aspect-ratio: 3 / 4.15;
+  background: var(--tint); cursor: pointer;
+}
 .cover-photo img { width: 100%; height: 100%; object-fit: cover; }
-.cover-date { margin-top: 30px; font-size: 16px; letter-spacing: 0.04em; }
-.cover-venue { font-size: 14px; color: var(--muted); }
+.cover-date { margin-top: 30px; font-size: 13px; letter-spacing: 0.06em; }
+.cover-venue { margin-top: 2px; font-size: 12px; letter-spacing: 0.04em; color: var(--muted); }
 
 /* ---------- 공통 섹션 ---------- */
 .section { padding: 72px 28px; text-align: center; }
 .section--tint { background: var(--tint); }
-.eyebrow { font: 400 11px/1 var(--sans); letter-spacing: 0.35em; color: var(--accent); }
+.eyebrow {
+  display: inline-block;
+  font: 400 11px/1 var(--label); letter-spacing: 0.32em; color: var(--accent);
+  padding: 0 0 10px 0.32em; border-bottom: 1px solid rgba(168, 128, 95, 0.45);
+}
 .title { margin: 14px 0 32px; font-size: 20px; font-weight: 400; line-height: 1.6; }
 .title .sub { font-size: 15px; color: var(--muted); }
 .note { font: 300 13px/1.8 var(--sans); color: var(--muted); margin-bottom: 28px; }
@@ -82,7 +111,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ---------- 인사말 ---------- */
-.greeting-body { white-space: pre-line; font-size: 15px; line-height: 2.1; }
+#greeting .title { font-size: 23px; letter-spacing: 0.02em; }
+.greeting-body { white-space: pre-line; font-size: 15px; line-height: 2.1; padding: 28px 0 24px; }
 .parents { font-size: 15px; display: flex; align-items: baseline; justify-content: center; gap: 4px; line-height: 2.2; }
 .parents small { font-size: 12px; color: var(--muted); }
 .parents strong { font-weight: 700; margin-left: 6px; }
@@ -198,7 +228,11 @@ body.intro-lock { overflow: hidden; }
 .intro:focus { outline: none; }
 .intro.leave { opacity: 0; pointer-events: none; }
 .intro-inner { padding: 0 28px; animation: intro-in 1.4s ease both; }
-.intro-eyebrow { font: 400 11px/1 var(--sans); letter-spacing: 0.35em; color: var(--accent); }
+.intro-eyebrow {
+  display: inline-block;
+  font: 400 11px/1 var(--label); letter-spacing: 0.32em; color: var(--accent);
+  padding: 0 0 10px 0.32em; border-bottom: 1px solid rgba(168, 128, 95, 0.45);
+}
 
 .env {
   position: relative; width: 260px; height: 170px; margin: 120px auto 44px;

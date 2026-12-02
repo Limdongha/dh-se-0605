@@ -65,12 +65,34 @@
   }
 
   // ---------- 표지 ----------
+  // 가운데 아치 사진 양옆으로 다음 사진이 살짝 걸쳐 보이는 넘김 방식.
+  // 대표 사진이 가운데 오도록 갤러리 마지막 사진을 맨 앞에 둡니다.
+  const gal = W.gallery || [];
+  const coverSlides = gal.length ? [gal[gal.length - 1], W.cover, ...gal.slice(0, -1)] : [W.cover];
+  const coverStart = gal.length ? 1 : 0;
   $("#cover").innerHTML = `
-    <p class="cover-eyebrow">WEDDING INVITATION</p>
-    <h1 class="cover-names">${esc(g.shortName)}<span class="amp">그리고</span>${esc(b.shortName)}</h1>
-    <div class="cover-photo"><img src="${esc(W.cover)}" alt="${esc(g.shortName)} · ${esc(b.shortName)} 웨딩 사진"></div>
+    <h1 class="cover-eyebrow">WEDDING INVITATION</h1>
+    <div class="cover-slider" aria-label="웨딩 사진">
+      ${coverSlides.map((src, i) => `<div class="cover-photo"><img src="${esc(src)}" alt="${i === coverStart ? `${esc(g.shortName)} · ${esc(b.shortName)} 웨딩 사진` : ""}"${i === coverStart ? "" : ` loading="lazy"`}></div>`).join("")}
+    </div>
     <p class="cover-date">${dot} ${DAYS[wedding.getDay()]}요일 ${timeText}</p>
     <p class="cover-venue">${esc(W.venue.name)} ${esc(W.venue.hall)}</p>`;
+  (function initCoverSlider() {
+    const slider = $(".cover-slider");
+    const slides = slider.children;
+    const center = (el, smooth) =>
+      slider.scrollTo({ left: el.offsetLeft - slider.offsetLeft - (slider.clientWidth - el.clientWidth) / 2, behavior: smooth ? "smooth" : "auto" });
+    // 처음에는 대표 사진을 가운데에 둡니다.
+    const start = () => center(slides[coverStart], false);
+    start();
+    requestAnimationFrame(start);
+    window.addEventListener("load", start, { once: true });
+    // 옆에 걸친 사진을 누르면 그 사진이 가운데로 옵니다.
+    slider.addEventListener("click", (e) => {
+      const s = e.target.closest(".cover-photo");
+      if (s) center(s, true);
+    });
+  })();
 
   // ---------- 인사말 ----------
   const parentLine = (p) => `
@@ -80,11 +102,7 @@
     <h2 class="title">${esc(W.greeting.title)}</h2>
     <p class="greeting-body">${esc(W.greeting.body)}</p>
     <div class="divider"></div>
-    ${parentLine(g)}${parentLine(b)}
-    <div class="btn-row">
-      <a class="btn" href="tel:${esc(g.phone)}">신랑에게 연락하기</a>
-      <a class="btn" href="tel:${esc(b.phone)}">신부에게 연락하기</a>
-    </div>`;
+    ${parentLine(g)}${parentLine(b)}`;
 
   // ---------- 달력 + D-day ----------
   (function renderCalendar() {
@@ -218,8 +236,7 @@
   // ---------- 푸터 / 공유 ----------
   $("#footer").innerHTML = `
     <button class="btn btn--wide" id="share">청첩장 공유하기</button>
-    <button class="link-btn" data-copy-url>링크 복사</button>
-    <p class="thanks">${esc(g.shortName)} · ${esc(b.shortName)}</p>`;
+    <button class="link-btn" data-copy-url>링크 복사</button>`;
   $("#share").addEventListener("click", async () => {
     const data = { title: document.title, text: `${dateText} ${timeText}\n${W.venue.name}`, url: location.href };
     if (navigator.share) { try { await navigator.share(data); } catch (_) {} }
